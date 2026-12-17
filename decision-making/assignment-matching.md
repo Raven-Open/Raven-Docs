@@ -31,11 +31,12 @@ Titles are lowercased, leading zeros are stripped, Roman numerals after labels (
 | Due dates far apart | **`-0.22`** | `abs(diff) > 14` days |
 | Same points | **`+0.12`** | Within `0.01` points (positive points only) |
 | Different points | **`-(0.05 + 0.25 * (1 - min/max))`** | **Skipped if Classroom says `100`**, because 100 is Classroom's default |
+| StudentVUE test | **`-0.25`** | The StudentVUE item is a test: its title reads like one or it sits in a Test/Quiz-style category ([test detection](test-detection.md)). Teachers rarely post tests in Classroom, but they do post the practice for one (`AP Classroom - Unit 7 Kinetics` vs `TEST - Unit 7 - Kinetics`) |
 
 Reported fuzzy scores are clamped to **`[0.0, 0.99]`**:
 
 $$
-S_{\text{assign}} = \operatorname{clamp}\!\left(0.80 \, s_{\text{title}} + \delta_{\text{contained}} + \delta_{\text{number}} + \delta_{\text{due}} + \delta_{\text{points}},\; 0.0,\; 0.99\right)
+S_{\text{assign}} = \operatorname{clamp}\!\left(0.80 \, s_{\text{title}} + \delta_{\text{contained}} + \delta_{\text{number}} + \delta_{\text{due}} + \delta_{\text{points}} + \delta_{\text{test}},\; 0.0,\; 0.99\right)
 $$
 
 ## 4. Thresholds & one-to-one selection
@@ -91,6 +92,7 @@ POINTS_TOLERANCE = 0.01
 CLASSROOM_DEFAULT_POINTS = 100.0
 POINTS_BASE_PENALTY = 0.05
 POINTS_RATIO_PENALTY = 0.25
+TEST_PENALTY = 0.25
 
 AUTO_THRESHOLD = 0.62
 CLOSE_THRESHOLD = 0.42
@@ -185,6 +187,7 @@ def score_assignment_pair(
     gc_points: float | None,
     shared_number: bool = False,
     conflicting_number: bool = False,
+    sv_is_test: bool = False,
 ) -> float | None:
     """Returns None when structural numbers conflict, else score in [0.0, 0.99]."""
     if conflicting_number:
@@ -220,6 +223,9 @@ def score_assignment_pair(
             score -= POINTS_BASE_PENALTY + POINTS_RATIO_PENALTY * (
                 1.0 - min(sv_points, gc_points) / max(sv_points, gc_points)
             )
+
+    if sv_is_test:
+        score -= TEST_PENALTY
 
     return max(0.0, min(MAX_FUZZY_SCORE, score))
 
