@@ -34,4 +34,12 @@ These docs are for anyone who wants to know exactly what Raven keeps about them,
 - [StudentVUE](integrations/studentvue.md)
 - [Minga FlexTime](integrations/minga.md)
 
+**How Raven decides**
+
+- [Decision-making & estimates](decision-making/README.md): every automatic rule, weight, cutoff, and readable Python snippet
+  - [Course matching](decision-making/course-matching.md)
+  - [Assignment matching](decision-making/assignment-matching.md)
+  - [Test detection](decision-making/test-detection.md)
+  - [Grade calculations](decision-making/grade-calculations.md)
+
 [Roadmap](ROADMAP.md): what isn't built yet.

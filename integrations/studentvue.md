@@ -31,7 +31,7 @@ Everything except your class list is stored encrypted in your [vault](../data/wh
 
 ## Hypothetical grades
 
-"What if" grades are calculated for you and don't change anything in StudentVUE.
+"What if" grades are calculated for you and don't change anything in StudentVUE. See [Grade calculations](../decision-making/grade-calculations.md) for the exact formulas, rounding rules, and target-grade solver math.
 
 ## Matching with Classroom
 
